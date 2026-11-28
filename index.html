@@ -61,7 +61,9 @@
                 <a href="https://chat.whatsapp.com/JktQdtLmfvGJrMCcMNfKve" class="btn btn-premium-community" target="_blank">
                     <i class="fab fa-whatsapp"></i> &nbsp; Join Community
                 </a>
-                <a href="./docs/Arjun-Ghosh-September-2026-LinkedIn.pdf" class="btn btn-premium-resume" target="_blank">
+                <!-- href downloads the CV without JS; the script below also downloads the Skill Matrix -->
+                <a href="./docs/Arjun-Ghosh-September-2026-LinkedIn.pdf" class="btn btn-premium-resume" download="Arjun-Ghosh-September-2026-LinkedIn.pdf"
+                   data-also-download="./docs/Arjun-Ghosh-Skill-Matrix-v6.xlsx">
                     <i class="fas fa-file-download"></i> &nbsp; Download Resume
                 </a>
             </div>
@@ -335,5 +337,21 @@
             })
             .finally(function () { clearTimeout(timer); });
     })();
+    </script>
+    <script>
+    // "Download Resume": the link's own href downloads the CV; also fetch the
+    // extra file(s) listed in data-also-download in the same click.
+    document.querySelectorAll('a[data-also-download]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            btn.dataset.alsoDownload.split(',').forEach(function (url) {
+                var a = document.createElement('a');
+                a.href = url.trim();
+                a.download = '';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            });
+        });
+    });
     </script>
 </body>
